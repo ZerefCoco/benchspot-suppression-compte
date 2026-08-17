@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Informations et procédure de suppression d'un compte BenchSpot.">
+  <meta name="theme-color" content="#173f2c">
+  <title>Suppression du compte | BenchSpot</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --forest: #173f2c;
+      --green: #1b5e3c;
+      --leaf: #e7f0e3;
+      --cream: #f7f8f3;
+      --ink: #203129;
+      --muted: #5d6e64;
+      --line: #dce5dc;
+      --danger: #a43b35;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 3%, rgba(140, 178, 133, .26), transparent 28rem),
+        linear-gradient(180deg, #f4f7f0 0%, var(--white) 34rem);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    a { color: var(--green); }
+
+    a:focus-visible,
+    .button:focus-visible {
+      outline: 3px solid #efb84f;
+      outline-offset: 3px;
+    }
+
+    .page {
+      width: min(100% - 32px, 920px);
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 38px 0 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--forest);
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 14px;
+      color: var(--white);
+      background: var(--forest);
+      box-shadow: 0 8px 24px rgba(23, 63, 44, .18);
+      font-size: 1.35rem;
+    }
+
+    .hero {
+      padding: 56px 0 42px;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--green);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      color: var(--forest);
+      font-size: clamp(2.25rem, 7vw, 4.25rem);
+      line-height: 1.05;
+      letter-spacing: -.045em;
+    }
+
+    .lead {
+      max-width: 700px;
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2.5vw, 1.24rem);
+    }
+
+    main {
+      display: grid;
+      gap: 22px;
+      padding-bottom: 56px;
+    }
+
+    .card {
+      padding: clamp(24px, 5vw, 40px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, .92);
+      box-shadow: 0 18px 54px rgba(34, 65, 47, .07);
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      color: var(--forest);
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      line-height: 1.25;
+    }
+
+    .card p:first-of-type { margin-top: 0; }
+    .card p:last-child { margin-bottom: 0; }
+
+    ol,
+    ul {
+      margin: 18px 0 0;
+      padding-left: 1.4rem;
+    }
+
+    li { padding-left: .35rem; }
+    li + li { margin-top: 10px; }
+
+    .highlight {
+      border-color: #bfd3ba;
+      background: linear-gradient(145deg, #f4f8f1, #ffffff);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      margin-top: 12px;
+      padding: 12px 20px;
+      border-radius: 14px;
+      color: var(--white);
+      background: var(--green);
+      font-weight: 750;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(27, 94, 60, .18);
+    }
+
+    .button:hover { background: var(--forest); }
+
+    .notice {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-left: 4px solid var(--danger);
+      border-radius: 4px 12px 12px 4px;
+      background: #fff6f4;
+      color: #65332f;
+    }
+
+    .data-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .data-box {
+      padding: 20px;
+      border-radius: 18px;
+      background: var(--cream);
+    }
+
+    .data-box h3 {
+      margin: 0 0 8px;
+      color: var(--forest);
+      font-size: 1rem;
+    }
+
+    .data-box ul {
+      margin-top: 10px;
+      padding-left: 1.2rem;
+    }
+
+    footer {
+      padding: 6px 0 42px;
+      color: var(--muted);
+      font-size: .92rem;
+      text-align: center;
+    }
+
+    @media (max-width: 680px) {
+      .page { width: min(100% - 24px, 920px); }
+      header { padding-top: 24px; }
+      .hero { padding: 42px 0 30px; }
+      .data-grid { grid-template-columns: 1fr; }
+      .button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="page">
+    <div class="brand" aria-label="BenchSpot">
+      <span class="brand-mark" aria-hidden="true">♧</span>
+      <span>BenchSpot</span>
+    </div>
+  </header>
+
+  <section class="hero page" aria-labelledby="page-title">
+    <p class="eyebrow">Gestion des données personnelles</p>
+    <h1 id="page-title">Supprimer votre compte BenchSpot</h1>
+    <p class="lead">
+      Vous pouvez supprimer définitivement votre compte depuis l’application
+      ou nous adresser une demande si vous n’y avez plus accès.
+    </p>
+  </section>
+
+  <main class="page">
+    <section class="card highlight" aria-labelledby="in-app-title">
+      <h2 id="in-app-title">Depuis l’application</h2>
+      <p>Si vous pouvez encore vous connecter à BenchSpot :</p>
+      <ol>
+        <li>Ouvrez l’application et connectez-vous à votre compte.</li>
+        <li>Accédez à l’écran <strong>Mes spots</strong>.</li>
+        <li>Sélectionnez <strong>Supprimer mon compte</strong>.</li>
+        <li>Lisez les informations affichées et confirmez deux fois la suppression.</li>
+      </ol>
+      <div class="notice">
+        La suppression est définitive. Le compte ne pourra pas être restauré.
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="email-title">
+      <h2 id="email-title">Sans accès à l’application</h2>
+      <p>
+        Envoyez une demande depuis l’adresse électronique utilisée pour créer
+        votre compte BenchSpot. Indiquez simplement votre pseudonyme si vous
+        vous en souvenez. Ne communiquez jamais votre mot de passe ni un code de sécurité.
+      </p>
+      <a
+        class="button"
+        href="mailto:benchspot.contact@gmail.com?subject=Demande%20de%20suppression%20de%20mon%20compte%20BenchSpot&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20supprimer%20d%C3%A9finitivement%20mon%20compte%20BenchSpot.%0A%0APseudonyme%20facultatif%20%3A%20%0A%0ACordialement."
+      >Envoyer une demande de suppression</a>
+      <p>
+        Adresse de contact :
+        <a href="mailto:benchspot.contact@gmail.com">benchspot.contact@gmail.com</a>
+      </p>
+      <p>
+        Après vérification de la demande, celle-ci sera traitée dans un délai
+        maximal de 30 jours.
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="data-title">
+      <h2 id="data-title">Données supprimées et contributions conservées</h2>
+      <p>
+        La suppression du compte efface les informations permettant de vous
+        identifier dans BenchSpot. Certaines contributions utiles à la communauté
+        restent disponibles, mais ne sont plus rattachées à votre compte.
+      </p>
+
+      <div class="data-grid">
+        <div class="data-box">
+          <h3>Données supprimées</h3>
+          <ul>
+            <li>compte et adresse de connexion ;</li>
+            <li>pseudonyme et profil ;</li>
+            <li>évaluations et validations ;</li>
+            <li>signalements associés au compte.</li>
+          </ul>
+        </div>
+
+        <div class="data-box">
+          <h3>Contributions anonymisées</h3>
+          <ul>
+            <li>spots ajoutés à la carte ;</li>
+            <li>photos associées aux spots.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p>
+        Les spots et photos anonymisés peuvent rester visibles aussi longtemps
+        qu’ils sont utiles à la communauté. Ils peuvent ensuite être retirés dans
+        le cadre de la modération ou lorsqu’ils ne correspondent plus à un lieu réel.
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="help-title">
+      <h2 id="help-title">Besoin d’aide ?</h2>
+      <p>
+        Pour toute question concernant votre compte ou vos données, contactez-nous à
+        <a href="mailto:benchspot.contact@gmail.com">benchspot.contact@gmail.com</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="page">
+    <p>BenchSpot · Dernière mise à jour : 15 août 2026</p>
+  </footer>
+</body>
+</html>
